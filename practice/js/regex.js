@@ -10,8 +10,6 @@ let aPlus = /A\+/;
 
 // console.log(aPlus.test("Vikas B-"));
 // console.log(aPlus.test("Akash A+"));
-
-
 // console.log(/[0-5]/.test("in 1992"));
 
 
@@ -85,18 +83,17 @@ function getDate(string) {
 let animalCount = /^\d+ (pig|cow|chicken)s?$/;
 console.log(animalCount.test("15 pigs"));
 console.log(animalCount.test("20 chicken"));
-console.log(animalCount.test("10  pugs"));
+console.log(animalCount.test("10 pugs"));
 
 
 // Shortcuts
-`
+/*
 /abc/   - A sequence of charcters
 /[abc]/ - Any character from a set of characters
 /[^abc] - Any character not in the set of characters/
 /[0-9]/ - Any character in the rabge of characters
 /x+/    - One or more occurence of the pattern x
 /x+?/   - One or more occurence, nongreedy
-/x*/    - Zero or more occurences
 /x?/    - Zero or one occurence
 /x{2,4}/- Two to four occurence of x
 /(abc)/ - A group
@@ -109,7 +106,68 @@ console.log(animalCount.test("10  pugs"));
 /^/     - Start of input
 /$/     - End of input
 /(?=a)/ - A look-ahead test
-`
+/x*/  /*  - Zero or more occurences
+*/
+
+
+// Problems
+// The regular expression should only match strings containing the pattern
+/*
+car and cat
+
+pop and prop
+
+ferret, ferry, and ferrari
+
+Any word ending in ious
+
+A whitespace character followed by a period, comma, colon, or semicolon
+
+A word longer than six letters
+
+A word without the letter e (or E)
+*/
+// Fill in the regular expressions
+
+verify(/ca[rt]/,
+       ["my car", "bad cats"],
+       ["camper", "high art"]);
+
+verify(/pr?op/,
+       ["pop culture", "mad props"],
+       ["plop", "prrrop"]);
+
+verify(/ferr(et|(y)|ari)/,
+       ["ferret", "ferry", "ferrari"],
+       ["ferrum", "transfer A"]);
+
+verify(/\b[\w]*ious\b/,
+       ["how delicious", "spacious room"],
+       ["ruinous", "consciousness"]);
+
+verify(/\s[,.:;]/,
+       ["bad punctuation ."],
+       ["escape the period"]);
+
+verify(/\w{6,}/,
+       ["Siebentausenddreihundertzweiundzwanzig"],
+       ["no", "three small words"]);
+
+verify(/[^eE\w]+/ugi,
+       ["red platypus", "wobbling nest"],
+       ["earth bed", "bedrøvet abe", "BEET"]);
+
+
+function verify(regexp, yes, no) {
+  // Ignore unfinished exercises
+  if (regexp.source == "...") return;
+  for (let str of yes) if (!regexp.test(str)) {
+    console.log(`Failure to match '${str}'`);
+  }
+  for (let str of no) if (regexp.test(str)) {
+    console.log(`Unexpected match for '${str}'`);
+  }
+}
 
 
 
