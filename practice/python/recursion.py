@@ -56,3 +56,17 @@ def recurse(n, s):
         recurse(n-1, n+s)
 
 recurse(3, 0)
+
+
+def spread_brackets(ls):
+    output = []
+
+    for item in ls:
+        if (isinstance(item, list)):
+            output = output + spread_brackets(item)
+        else:
+            output.append(item)
+
+    return output
+
+print(spread_brackets([1,2,3,[4,5,[6,7]]]))
