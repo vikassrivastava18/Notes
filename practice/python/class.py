@@ -1,12 +1,11 @@
 class Time:
     """Represents the time of the day."""
-
     def __init__(self, hour=0, minute=0, second=0) -> None:
-        assert self.is_valid(), "Invalid time"
+        assert Time.is_valid(hour, minute, second), "Invalid time"
         self.hour = hour
         self.minute = minute
         self.second = second
-
+                
     def print_time(self):
         s = f"{self.hour:02d}:{self.minute:02d}:{self.second:02d}"
         print(s)
@@ -16,6 +15,7 @@ class Time:
         seconds = minutes * 60 + self.second
         return seconds
 
+    @staticmethod
     def int_to_time(seconds):
         minutes, seconds = divmod(seconds, 60)
         hours, minutes = divmod(minutes, 60)
@@ -40,17 +40,17 @@ class Time:
         return Time.int_to_time(seconds)
 
     # Check validity
-    def is_valid(self):
-        if self.hour < 0 or self.minute < 0 or self.second < 0:
+    @staticmethod
+    def is_valid(hour, minute, second):
+        if hour < 0 or minute < 0 or second < 0:
             return False
-        if self.minute > 60 or self.second > 60:
+        if minute > 60 or second > 60:
             return False
-        if not isinstance(self.hour, int) or not isinstance(self.minute, int) or not isinstance(self.second, int):
+        if not isinstance(hour, int) or not isinstance(minute, int) or not isinstance(second, int):
             return False
-
         return True
 
-    
+
 def make_time(hour, minute, second):
     time = Time()
     time.hour = hour
@@ -61,32 +61,56 @@ def make_time(hour, minute, second):
 
 lunch = make_time(11, 59, 1)
 lunch.print_time()
-print(Time.int_to_time(34800).print_time())
+# print(Time.int_to_time(34800).print_time())
 
 
 start = Time.int_to_time(34800)
 end = start.add_time(1, 32, 0)
 end.print_time()
-print(end.is_after(start))
-print(end)
+# print(end.is_after(start))
+# print(end)
 
 time = Time(9, 40, 0)
-print(time)
+# print(time)
 
 time = Time()
-print(time)
+# print(time)
 
 duration = Time(1, 33)
 end = start + duration
-print(end)
+# print(end)
 
 class Date:
     """Represnts the date - year, month and date"""
+    def __init__(self, year, month, day) -> None:
+        assert Date.is_valid(year, month, day), "Invalid date"
+        self.day = day
+        self.month = month
+        self.year = year
+
+    @staticmethod
+    def is_valid(year, month, day):
+        if not isinstance(year, int) or not isinstance(month, int) or not isinstance(day, int):
+            return False
+        if month < 1 or month > 12 or day < 1 or day > 31:
+            return False 
+        if year < 0:
+            return False
+        return True
+
+    def __str__(self) -> str:
+        return f"{self.year:04d}-{self.month:2d}-{self.day}"
+
+    def is_after(self, date):
+        return self.to_tuple() > date.to_tuple()
+    
+    def to_tuple(self):
+        return (self.year, self.month, self.day)
 
 
 def make_date(year, month, date):
     d = Date()
-    assert year > 0 and year < 2500, "Invalid year"
+    assert year > 0, "Invalid year"
     d.year = year
     assert month > 0 and month < 13, "Invalid month"
     d.month = month
@@ -103,8 +127,58 @@ def is_after(d1, d2):
     dt2  = (d2.year, d2.month, d2.date) 
     return dt1 > dt2
 
-d1 = make_date(2026, 12, 12)
+d1 = Date(2026, 12, 12)
 # print_date(d1)
 
-d2 = make_date(2060, 12, 31)
-# print(is_after(d1, d2))
+d2 = Date(2060, 12, 31)
+print(d1.is_after(d2))
+
+
+class Point:
+    """Represents the coordinates of a point in a 2-D space."""
+    def __init__(self, x, y):
+        self.x = x
+        self.y = y
+
+    def __str__(self) -> str:
+        return f"({self.x}, {self.y})"
+
+    def translate(self, dx, dy):
+        self.x += dx
+        self.y += dy
+
+    def translated(self, dx, dy):
+        point = copy(self)
+        point.translate(dx, dy)
+        return point
+
+    def __eq__(self, other) -> bool:
+        return self.x == other.x and self.y == other.y
+
+
+start = Point(3, 4)
+start_dup = start
+# print(p1) 
+
+p1 = Point(200, 100)
+p2 = Point(200, 100)
+print("Same points", p1 == p2)
+
+from copy import copy 
+end = copy(start)
+print("Same objects:", start == start_dup)
+end.translate(1, 2)
+print(end)
+print(start)
+
+
+class Line:
+    def __init__(self, p1: Point, p2: Point):
+        self.p1 = p1
+        self.p2 = p2
+
+    def __str__(self) -> str:
+        return f"Line connecting: [{self.p1}, {self.p2}]"
+
+l = Line(start, end)
+print(l)
