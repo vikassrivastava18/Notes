@@ -3,7 +3,8 @@ import random
 class Card:
     """Represents a standard playing card."""
     suit_names = ["Clubs", "Diamonds", "Hearts", "Spades"]
-    rank_names = [None, 'Ace', '2', '3', '4', '5', '6', '7', '8', '9', '10', "Jack", "Queen", "King", "Ace"]
+    rank_names = [None, 'Ace', '2', '3', '4', '5', '6', '7', '8', 
+                  '9', '10', "Jack", "Queen", "King", "Ace"]
 
     def __init__(self, suit, rank):
         self.suit = suit
@@ -38,6 +39,8 @@ six = Card(1, 6)
 
 
 class Deck:
+    """Represents a deck of cards"""
+
     def __init__(self, cards):
         self.cards = cards
 
@@ -114,3 +117,105 @@ hand = Hand("Player 2")
 deck.move_cards(hand, 10)
 print("---------Cards for player 2---------")
 print(hand)
+
+
+class BridgeHand(Hand):
+    """Represens a bridge hand."""
+
+    hcp_dict = {
+        "Ace": 4,
+        "King": 3,
+        "Queen": 2,
+        "Jack": 1
+    }
+
+    def high_car_point_count(self):
+        count = 0
+        for card in self.cards:
+            rank_name = Card.rank_names[card.rank]
+            score = BridgeHand.hcp_dict.get(rank_name, 0)
+            count += score
+        return count
+
+rank = 13
+rank_name = Card.rank_names[rank]
+# print(rank_name)
+score = BridgeHand.hcp_dict.get(rank_name, 0)
+print(rank_name, score)
+
+
+hand = BridgeHand("Player 2")
+
+deck.shuffle()
+deck.move_cards(hand, 5)
+print()
+print(hand)
+print(hand.high_car_point_count())
+
+
+class Trick(Deck):
+    """Represents a trick in contract bridge"""
+    
+    def find_winner(self):
+        suit = self.cards[0].suit
+        index, card = 0, self.cards[0]
+        
+        for i, c in enumerate(self.cards):
+            if c.suit == suit and c.rank > card.rank:
+                index = i
+                card = c
+        return index
+
+cards = [Card(1, 3),
+         Card(1, 10),
+         Card(1, 12),
+         Card(2, 13)]
+trick = Trick(cards)
+print(trick.find_winner())
+
+
+class PokerHand(Hand):
+    """Represents a poker hand."""
+    def get_suit_count(self):
+        suits_dict = {}
+
+        for card in self.cards:
+            suits_dict[card.suit] = suits_dict.get(card.suit, 0) + 1
+        return suits_dict
+
+    def get_rank_count(self):
+        rank_dict = {}
+
+        for card in self.cards:
+            rank_dict[card.rank] = rank_dict.get(card.rank, 0) + 1
+
+        return rank_dict
+
+    def has_flush(self):
+        suits_count = self.get_suit_count()
+        return any([val >=5 for val in suits_count.values()])
+
+    def has_straight(self):
+        self.cards.sort()
+        for i in range(0, len(self.cards)-5):
+            cards_set = self.cards[i:i+5]
+            cards_rank = [card.rank for card in cards_set]
+
+            first_rank = cards_set[0].rank
+            consecutive_ranks = [rank for rank in range(first_rank, first_rank + 5)]
+            if cards_rank == consecutive_ranks:
+                print("Found stright: ",cards_rank)
+                return True
+        return False
+        
+
+for i in range(10):
+    cards = Deck.make_cards()
+    deck = Deck(cards)
+    deck.shuffle()
+    hand = PokerHand("Poker player 1")
+    deck.move_cards(hand, 20)
+    print(hand.has_straight())
+
+# print([1,2,3] == [1,2,3,4,5][:3])
+            
