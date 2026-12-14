@@ -204,18 +204,110 @@ class PokerHand(Hand):
             first_rank = cards_set[0].rank
             consecutive_ranks = [rank for rank in range(first_rank, first_rank + 5)]
             if cards_rank == consecutive_ranks:
-                print("Found stright: ",cards_rank)
+                print("Found stright: ", cards_rank)
                 return True
         return False
-        
 
-for i in range(10):
-    cards = Deck.make_cards()
-    deck = Deck(cards)
-    deck.shuffle()
-    hand = PokerHand("Poker player 1")
-    deck.move_cards(hand, 20)
-    print(hand.has_straight())
+    def has_pair(self):
+        rank_count = self.get_rank_count()
+        return any([count >= 2 for count in rank_count.values()])
+
+    def house_full(self):
+        rank_count = self.get_rank_count()
+        three_key = None 
+        for rank in rank_count:
+            if rank_count[rank] == 3:
+                three_key = rank
+                break
+        if three_key is not None:
+            for rank in rank_count:
+                if rank_count[rank] == 2:
+                    print("Ranks: ", rank_count)
+                    return True
+        print("Ranks: ", rank_count)
+        return False
+
+# print("----Check housefull----")
+# for i in range(10):
+#     cards = Deck.make_cards()
+#     deck = Deck(cards)
+#     deck.shuffle()
+#     hand = PokerHand("Poker player 1")
+#     deck.move_cards(hand, 10)
+#     print(hand.house_full())
 
 # print([1,2,3] == [1,2,3,4,5][:3])
             
+# cards = Deck.make_cards()
+# deck = Deck(cards)
+# # deck.shuffle()
+# hand = PokerHand("Poker player 1")
+# deck.move_cards(hand, 5)
+# print(hand.has_pair())
+# print(hand)
+# hand.put_card(Card(1, 10))
+# print(hand.has_pair())
+# print(hand)
+
+
+class Kangaroo:
+    """A Kangaroo is a marsupial."""
+    
+    def __init__(self, name, contents=[]):
+        """Initialize the pouch contents.
+
+        name: string
+        contents: initial pouch contents.
+        """
+        self.name = name
+        self.contents = contents
+
+    def __str__(self):
+        """Return a string representaion of this Kangaroo.
+        """
+        t = [ self.name + ' has pouch contents:' ]
+        for obj in self.contents:
+            s = '    ' + object.__str__(obj)
+            t.append(s)
+        return '\n'.join(t)
+
+    def put_in_pouch(self, item):
+        """Adds a new item to the pouch contents.
+
+        item: object to be added
+        """
+        self.contents.append(item)
+
+class Kangaroo:
+    """A Kangaroo is a marsupial."""
+
+    def __init__(self, name, contents=None) -> None:
+        """Initialize the pouch contents.
+
+        name: string
+        contents: initial pouch contents
+        """
+        self.name = name
+        if not contents is None:
+            self.contents = contents
+        else:
+            self.contents = []
+
+    def __str__(self):
+        t = [self.name + ' has pouch contents: ']
+        for obj in self.contents:
+            s = '   ' + object.__str__(obj)
+            t.append(s)
+        return '\n'.join(t)
+
+    def put_in_pouch(self, item):
+        self.contents.append(item)
+
+kanga = Kangaroo("Kanga")
+roo = Kangaroo("Roo")
+
+kanga.put_in_pouch("wallet")
+kanga.put_in_pouch("car keys")
+
+print(kanga)
+print(roo)
