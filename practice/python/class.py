@@ -1,3 +1,5 @@
+import math
+
 class Time:
     """Represents the time of the day."""
     def __init__(self, hour=0, minute=0, second=0) -> None:
@@ -182,3 +184,64 @@ class Line:
 
 l = Line(start, end)
 print(l)
+
+
+class Circle:
+    def __init__(self, radius):
+        self.radius = radius
+
+    def get_radius(self):
+        return self.radius
+
+    def set_radius(self, radius):
+        self.radius = radius
+
+    def get_area(self):
+        return math.pi * self.radius ** 2
+
+    def equal(self, c):
+        return self.radius == c.radius
+
+    def bigger(self, c):
+        if self.radius > c.radius:
+            return self
+        return c
+
+    def __str__(self):
+        return f"Circle of radius: {self.radius}"
+
+    def __add__(self, other):
+        c = Circle(self.radius + other.radius)
+        return c
+
+c1 = Circle(10)
+c2 = Circle(5)
+print(c1 + c2)
+
+
+class Container:
+
+    def __init__(self):
+        self.mylist = []
+
+    def size(self):
+        return len(self.mylist)
+
+    def add(self, elem):
+        self.mylist.append(elem)
+
+
+class Queue(Container):
+    
+    def remove(self):
+        if (len(self.mylist) == 0):
+            return None
+        
+        return self.mylist.pop(0)
+
+class Stack(Container):
+    def remove(self):
+        if (len(self.mylist) == 0):
+            return None
+        return self.mylist.pop()
+ 

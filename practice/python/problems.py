@@ -90,6 +90,58 @@ def check_brackets(s: str):
 
     return len(tracker) == 0
 
-print(check_brackets("{[([[]])]}[[[]]]"))
-print(check_brackets("{[)]}"))
-print(check_brackets("{{[()]}}[({"))
+# print(check_brackets("{[([[]])]}[[[]]]"))
+# print(check_brackets("{[)]}"))
+# print(check_brackets("{{[()]}}[({"))
+
+def fibonacci(n):
+    result = {0: 0, 1: 1}
+
+    if n in result:
+        return result[n]
+    else:
+        for i in range(2, n + 1):
+            result[i] = result[i-1] + result[i-2]
+
+    return result[n]
+
+# print(fibonacci(200))
+
+def fibonacci_memo(n, memo={0: 0, 1: 1}):
+    if n in memo:
+        return memo[n]
+    
+    memo[n] = fibonacci_memo(n-1, memo) + fibonacci_memo(n-2, memo)
+    
+    return memo[n]
+
+print(fibonacci_memo(200))
+
+
+def matrix_multiply(a: list, b: list):
+    if not(len(a[0]) == len(b)):
+        raise ValueError("Dimenion of matrices invalid")
+    
+    m = len(a)
+    n = len(a[0])
+    k = len(b[0])
+
+    result = [[0 for _ in range(k)] for _ in range(m)]
+
+    for i in range(m):
+        for j in range(k):
+            for l in range(n):
+                result[i][j] += a[i][l] * b[l][j]
+
+    return result
+
+import random
+m = random.randint(10, 15)
+n = random.randint(10, 12)
+k = random.randint(10, 25)
+
+a = [[random.randint(0, 10) for _ in range(n)] for _ in range(m)]
+b = [[random.randint(0, 10) for _ in range(k)] for _ in range(n)]
+
+print(matrix_multiply(a, b))
+
